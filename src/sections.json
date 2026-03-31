@@ -1,0 +1,173 @@
+[
+  {
+    "prefix": "Learn_web_development",
+    "label": "Learn Web Development",
+    "description": "MDN's structured curriculum for learning web development from scratch. Modules are designed to be worked through in order, starting with the basics and building up to frameworks and deployment. Whether you're a complete beginner or switching careers, this is the recommended learning path."
+  },
+  {
+    "prefix": "Web/HTML",
+    "label": "HTML",
+    "description": "HyperText Markup Language is the backbone of every web page. HTML defines the structure and meaning of content — headings, paragraphs, links, images, forms, and more. Every other web technology (CSS, JavaScript, APIs) builds on top of HTML."
+  },
+  {
+    "prefix": "Web/CSS",
+    "label": "CSS",
+    "description": "Cascading Style Sheets control how HTML elements look on screen, on paper, or in other media. From colors and fonts to Grid layouts and scroll-driven animations, CSS is how the web gets its visual design. MDN documents every property, selector, at-rule, function, and type.",
+    "subsections": {
+      "Web/CSS/Guides": "Guides",
+      "Web/CSS/How_to": "How-to Articles",
+      "Web/CSS/Reference/Properties": "Properties",
+      "Web/CSS/Reference/Selectors": "Selectors",
+      "Web/CSS/Reference/At-rules": "At-rules",
+      "Web/CSS/Reference/Functions": "Functions",
+      "Web/CSS/Reference/Values": "Values & Units",
+      "Web/CSS/Reference/Types": "Data Types"
+    }
+  },
+  {
+    "prefix": "Web/JavaScript",
+    "label": "JavaScript",
+    "description": "The programming language of the web. JavaScript powers interactivity, from form validation to full single-page applications. MDN's JavaScript documentation covers the language guide, every built-in object, all statements and operators, and advanced topics like memory management and meta-programming.",
+    "subsections": {
+      "Web/JavaScript/Guide": "Language Guide",
+      "Web/JavaScript/Reference/Global_Objects": "Built-in Objects",
+      "Web/JavaScript/Reference/Statements": "Statements & Declarations",
+      "Web/JavaScript/Reference/Operators": "Operators",
+      "Web/JavaScript/Reference/Functions": "Functions",
+      "Web/JavaScript/Reference/Classes": "Classes",
+      "Web/JavaScript/Reference/Errors": "Error Messages",
+      "Web/JavaScript/Reference/Regular_expressions": "Regular Expressions"
+    }
+  },
+  {
+    "prefix": "Web/API",
+    "label": "Web APIs",
+    "description": "The browser exposes over 1,200 API interfaces that let JavaScript interact with the outside world — the DOM, network requests, graphics, storage, hardware sensors, and much more. Each API interface below is listed with all its methods, properties, and events."
+  },
+  {
+    "prefix": "Web/HTTP",
+    "label": "HTTP",
+    "description": "The Hypertext Transfer Protocol is the foundation of data exchange on the web. Every time your browser loads a page, it speaks HTTP. This section covers guides on how HTTP works, plus complete references for every method, header, and status code.",
+    "subsections": {
+      "Web/HTTP/Guides": "Guides",
+      "Web/HTTP/Reference/Headers": "Headers",
+      "Web/HTTP/Reference/Methods": "Methods",
+      "Web/HTTP/Reference/Status": "Status Codes"
+    }
+  },
+  {
+    "prefix": "Web/Accessibility",
+    "label": "Accessibility",
+    "description": "Web accessibility means building sites that everyone can use, including people with visual, auditory, motor, or cognitive disabilities. This section covers WCAG guidelines, ARIA roles and attributes, and practical techniques for making your content accessible to all users.",
+    "subsections": {
+      "Web/Accessibility/Guides": "Guides",
+      "Web/Accessibility/ARIA": "ARIA (Accessible Rich Internet Applications)"
+    }
+  },
+  {
+    "prefix": "Web/Security",
+    "label": "Web Security",
+    "description": "Understanding common web attacks and how to defend against them is essential for every web developer. This section documents attack vectors like XSS and CSRF, plus practical implementation guides for TLS, CSP, CORS, and other security headers.",
+    "subsections": {
+      "Web/Security/Attacks": "Common Attacks",
+      "Web/Security/Practical_implementation_guides": "Defense Implementation Guides"
+    }
+  },
+  {
+    "prefix": "Web/Performance",
+    "label": "Performance",
+    "description": "Web performance is about making sites fast and responsive. These guides cover how browsers render pages, what blocks first paint, and techniques like lazy loading, speculative loading, and performance budgets to keep your site snappy."
+  },
+  {
+    "prefix": "Web/Progressive_web_apps",
+    "label": "Progressive Web Apps",
+    "description": "Progressive Web Apps (PWAs) combine the reach of web apps with the capabilities of native apps — offline support, push notifications, installability, and more. These guides walk you through the concepts, APIs, and best practices for building modern PWAs.",
+    "subsections": {
+      "Web/Progressive_web_apps/Guides": "Guides",
+      "Web/Progressive_web_apps/How_to": "How-to",
+      "Web/Progressive_web_apps/Tutorials": "Tutorials",
+      "Web/Progressive_web_apps/Manifest": "Web App Manifest",
+      "Web/Progressive_web_apps/Reference": "Reference"
+    }
+  },
+  {
+    "prefix": "Web/SVG",
+    "label": "SVG",
+    "description": "Scalable Vector Graphics is an XML-based format for describing two-dimensional vector graphics. SVG images scale to any size without losing quality, can be styled with CSS, and scripted with JavaScript. MDN documents every SVG element, attribute, and related API.",
+    "subsections": {
+      "Web/SVG/Guides": "Guides",
+      "Web/SVG/Tutorials": "Tutorials",
+      "Web/SVG/Reference/Element": "Elements",
+      "Web/SVG/Reference/Attribute": "Attributes",
+      "Web/SVG/Reference/Filter": "Filters"
+    }
+  },
+  {
+    "prefix": "Web/MathML",
+    "label": "MathML",
+    "description": "Mathematical Markup Language is used to display mathematical notation in web pages. MathML elements describe the structure of equations, from fractions and roots to matrices and integrals."
+  },
+  {
+    "prefix": "WebAssembly",
+    "label": "WebAssembly",
+    "description": "WebAssembly (Wasm) is a binary instruction format that runs in the browser at near-native speed. It lets you compile C, C++, Rust, and other languages to run on the web alongside JavaScript. This section covers concepts, compilation guides, and the complete instruction set reference.",
+    "subsections": {
+      "WebAssembly/Guides": "Guides",
+      "WebAssembly/Reference": "Reference"
+    }
+  },
+  {
+    "prefix": "Web/XML",
+    "label": "XML, XPath & XSLT",
+    "description": "XML is a markup language for encoding structured data. XPath provides a query language for selecting nodes in XML documents, and XSLT transforms XML into other formats like HTML. While less common in modern web development, these technologies remain important for data interchange and legacy systems."
+  },
+  {
+    "prefix": "Web/Media",
+    "label": "Media",
+    "description": "Guides for working with audio, video, and images on the web — including format support, codec selection, and media capture. These articles help you choose the right formats and techniques for delivering rich media content."
+  },
+  {
+    "prefix": "Web/Privacy",
+    "label": "Privacy",
+    "description": "Web privacy encompasses the techniques browsers and web standards use to protect user data. This section covers topics like third-party cookie restrictions, fingerprinting protections, and privacy-preserving APIs."
+  },
+  {
+    "prefix": "Web/URI",
+    "label": "URIs & URLs",
+    "description": "Uniform Resource Identifiers (URIs) and URLs are the addressing system of the web. This section documents URI schemes, URL structure, and encoding rules."
+  },
+  {
+    "prefix": "Web/WebDriver",
+    "label": "WebDriver",
+    "description": "WebDriver is a protocol for automating web browsers. Used by testing frameworks like Selenium and Playwright, it provides commands for navigating pages, interacting with elements, and capturing screenshots programmatically."
+  },
+  {
+    "prefix": "Games",
+    "label": "Game Development",
+    "description": "MDN's game development section covers building games with web technologies — Canvas, WebGL, Web Audio, and more. From game loop architecture to collision detection, these guides and tutorials will get you shipping playable games in the browser."
+  },
+  {
+    "prefix": "Glossary",
+    "label": "Glossary",
+    "description": "Over 600 definitions of web development terms, from \"AJAX\" to \"zero-width joiner.\" When MDN articles use a technical term, they link here. Browse it to fill vocabulary gaps or look up unfamiliar acronyms."
+  },
+  {
+    "prefix": "Mozilla",
+    "label": "Mozilla & Firefox",
+    "description": "Documentation specific to Mozilla products — Firefox release notes, browser extension APIs (WebExtensions), and experimental features. If you're building a Firefox add-on or tracking browser-specific changes, this is where to look.",
+    "subsections": {
+      "Mozilla/Add-ons": "Add-ons & Extensions",
+      "Mozilla/Firefox": "Firefox"
+    }
+  },
+  {
+    "prefix": "MDN",
+    "label": "MDN",
+    "description": "Documentation about MDN itself — writing guidelines, contribution workflows, and community resources. Useful if you want to contribute to MDN or understand its editorial standards."
+  },
+  {
+    "prefix": "Related",
+    "label": "Related Technologies",
+    "description": "Technologies related to the web platform that don't fit neatly into other categories."
+  }
+]
