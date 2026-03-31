@@ -30,6 +30,13 @@ MDN_BASE_URL = "https://developer.mozilla.org/en-US/docs"
 # ──────────────────────────────────────────────
 
 
+def _strip_outer_quotes(s: str) -> str:
+    """Strip one matching pair of outer quotes only."""
+    if len(s) >= 2 and s[0] == s[-1] and s[0] in "\"'":
+        return s[1:-1]
+    return s
+
+
 def extract_articles(content_dir: Path) -> list[dict]:
     """Walk all index.md files under content_dir and extract metadata + first sentence."""
     en_us = content_dir / "files" / "en-us"
@@ -63,8 +70,8 @@ def extract_articles(content_dir: Path) -> list[dict]:
         if not (slug_m and title_m):
             continue
 
-        slug = slug_m.group(1).strip().strip("\"'")
-        title = title_m.group(1).strip().strip("\"'")
+        slug = _strip_outer_quotes(slug_m.group(1).strip())
+        title = _strip_outer_quotes(title_m.group(1).strip())
         desc = _extract_description(content[end + 3 :])
 
         articles.append({"slug": slug, "title": title, "desc": desc})
@@ -115,7 +122,7 @@ def _extract_description(body: str) -> str:
 
 def clean_title(title: str) -> str:
     """Clean title, converting HTML element names to backtick code."""
-    title = title.strip().strip("\"'")
+    title = _strip_outer_quotes(title.strip())
     title = re.sub(r"<(/?\w[\w-]*)(/?)>", r"`<\1\2>`", title)
     title = title.replace("|", "\\|")
     title = title.replace("``", "`")
@@ -170,7 +177,7 @@ def format_link(a: dict) -> str:
     return f"- [{title}]({url})"
 
 
-def generate_readme(articles: list[dict], sections: OrderedDict) -> str:
+def generate_readme(articles: list[dict], sections: OrderedDict, commit: str = "") -> str:
     """Generate the full README.md content."""
     # Categorize articles into sections
     categorized: dict[str, list[dict]] = defaultdict(list)
@@ -198,10 +205,16 @@ def generate_readme(articles: list[dict], sections: OrderedDict) -> str:
         "Every article includes a brief description extracted from its content."
     )
     lines.append("")
+    commit_info = ""
+    if commit:
+        short = commit[:7]
+        commit_info = (
+            f" at commit [`{short}`](https://github.com/mdn/content/commit/{commit})"
+        )
     lines.append(
         "> All links point to [developer.mozilla.org](https://developer.mozilla.org/en-US/). "
         "This index was generated from the `files/en-us/` directory of "
-        "[mdn/content](https://github.com/mdn/content)."
+        f"[mdn/content](https://github.com/mdn/content){commit_info}."
     )
     lines.append("")
 
@@ -512,11 +525,29 @@ def main() -> None:
         default=Path(__file__).parent / "sections.json",
         help="Path to sections.json (default: src/sections.json)",
     )
+    parser.add_argument(
+        "--commit",
+        default="",
+        help="Commit hash of the mdn/content repo (shown in README header)",
+    )
     args = parser.parse_args()
 
     if not args.content_dir.is_dir():
         print(f"Error: {args.content_dir} is not a directory", file=sys.stderr)
         sys.exit(1)
+
+    # Auto-detect commit if not provided
+    commit = args.commit
+    if not commit:
+        git_head = args.content_dir / ".git" / "HEAD"
+        if git_head.is_file():
+            ref = git_head.read_text().strip()
+            if ref.startswith("ref: "):
+                ref_path = args.content_dir / ".git" / ref[5:]
+                if ref_path.is_file():
+                    commit = ref_path.read_text().strip()
+            else:
+                commit = ref
 
     sections = load_sections(args.sections)
     print(f"Loaded {len(sections)} sections from {args.sections}")
@@ -526,7 +557,7 @@ def main() -> None:
     print(f"Found {len(articles):,} articles")
 
     print("Generating index ...")
-    readme = generate_readme(articles, sections)
+    readme = generate_readme(articles, sections, commit)
 
     args.output.write_text(readme)
     line_count = readme.count("\n") + 1
